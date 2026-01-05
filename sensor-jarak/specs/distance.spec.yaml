@@ -1,0 +1,85 @@
+# Spesifikasi Aturan Sensor Jarak
+# Sistem evaluasi jarak untuk kontrol kendaraan/robot
+
+input:
+  distance:
+    type: number
+    unit: cm
+    description: Jarak yang terdeteksi sensor dalam centimeter
+    range: 0-500
+
+rules:
+  - name: sangat_aman
+    when: distance > 100
+    outputs:
+      status: "Sangat Aman"
+      recommendation: "Maju Terus"
+      alert_level: "safe"
+      color: "#28a745"
+    
+  - name: aman
+    when: distance > 50 and distance <= 100
+    outputs:
+      status: "Aman"
+      recommendation: "Maju Pelan"
+      alert_level: "safe"
+      color: "#17a2b8"
+    
+  - name: waspada
+    when: distance > 20 and distance <= 50
+    outputs:
+      status: "Waspada"
+      recommendation: "Kurangi Kecepatan"
+      alert_level: "warning"
+      color: "#ffc107"
+    
+  - name: bahaya
+    when: distance <= 20
+    outputs:
+      status: "Bahaya"
+      recommendation: "Berhenti"
+      alert_level: "danger"
+      color: "#dc3545"
+
+test_cases:
+  - name: "Test Sangat Aman"
+    input:
+      distance: 150
+    expected_output:
+      status: "Sangat Aman"
+      recommendation: "Maju Terus"
+      alert_level: "safe"
+      color: "#28a745"
+  
+  - name: "Test Aman"
+    input:
+      distance: 75
+    expected_output:
+      status: "Aman"
+      recommendation: "Maju Pelan"
+      alert_level: "safe"
+      color: "#17a2b8"
+  
+  - name: "Test Waspada"
+    input:
+      distance: 35
+    expected_output:
+      status: "Waspada"
+      recommendation: "Kurangi Kecepatan"
+      alert_level: "warning"
+      color: "#ffc107"
+  
+  - name: "Test Bahaya"
+    input:
+      distance: 15
+    expected_output:
+      status: "Bahaya"
+      recommendation: "Berhenti"
+      alert_level: "danger"
+      color: "#dc3545"
+
+metadata:
+  version: "1.0.0"
+  created: "2025-12-10"
+  description: "Aturan evaluasi jarak sensor untuk sistem kontrol kendaraan"
+  author: "Sensor Jarak System"
